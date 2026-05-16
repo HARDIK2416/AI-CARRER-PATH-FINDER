@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AI Career Path Finder</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f7ff;
+      color: #101828;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: #080d18;
+      color: #f8fafc;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Header */
+    .header {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(0, 229, 255, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(124, 58, 237, 0.35), transparent 35%),
+        linear-gradient(135deg, #080d18, #182848, #3f2b96);
+      color: white;
+      padding: 20px 7%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: #00e5ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00e5ff;
+    }
+
+    .theme-btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .theme-btn:hover {
+      background: white;
+      color: #101828;
+    }
+
+    .hero {
+      min-height: calc(100vh - 90px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #00e5ff;
+      padding: 9px 16px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-content h1 {
+      font-size: 58px;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero-content p {
+      max-width: 690px;
+      color: #dce4ff;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #00e5ff, #38ef7d);
+      color: #07111f;
+      box-shadow: 0 14px 30px rgba(0, 229, 255, 0.18);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(0, 229, 255, 0.28);
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .secondary-btn:hover {
+      background: white;
+      color: #101828;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 28px;
+      border-radius: 26px;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mini-card span {
+      color: #00e5ff;
+    }
+
+    /* Sections */
+    section {
+      padding: 82px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title p {
+      color: #6c5ce7;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-top: 8px;
+      color: #101828;
+    }
+
+    body.dark .section-title h2 {
+      color: #f8fafc;
+    }
+
+    .feature-grid,
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .feature-box,
+    .career-card {
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(20, 30, 60, 0.08);
+      border: 1px solid #edf0ff;
+      transition: 0.3s;
+    }
+
+    body.dark .feature-box,
+    body.dark .career-card {
+      background: #111827;
+      border-color: #243047;
+      box-shadow: none;
+    }
+
+    .feature-box:hover,
+    .career-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px rgba(20, 30, 60, 0.12);
+    }
+
+    .feature-box h3,
+    .career-card h3 {
+      margin-bottom: 12px;
+      color: #1d2671;
+    }
+
+    body.dark .feature-box h3,
+    body.dark .career-card h3 {
+      color: #8be9ff;
+    }
+
+    .feature-box p,
+    .career-card p {
+      color: #667085;
+      line-height: 1.65;
+    }
+
+    body.dark .feature-box p,
+    body.dark .career-card p {
+      color: #cbd5e1;
+    }
+
+    /* Finder */
+    .finder-section {
+      background: #ffffff;
+    }
+
+    body.dark .finder-section {
+      background: #0b1220;
+    }
+
+    .finder-container {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .career-form,
+    .finder-info {
+      background: #f7f9ff;
+      padding: 32px;
+      border-radius: 26px;
+      border: 1px solid #e8ecff;
+      box-shadow: 0 18px 35px rgba(20, 30, 60, 0.08);
+    }
+
+    body.dark .career-form,
+    body.dark .finder-info {
+      background: #111827;
+      border-color: #243047;
+      box-shadow: none;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 800;
+      color: #172033;
+    }
+
+    body.dark .form-group label {
+      color: #f8fafc;
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid #d7ddf5;
+      outline: none;
+      font-size: 15px;
+      background: white;
+      color: #101828;
+    }
+
+    body.dark .form-group select {
+      background: #0b1220;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .form-group select:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
+    }
+
+    .full-btn {
+      width: 100%;
+    }
+
+    .finder-info h3 {
+      font-size: 26px;
+      margin-bottom: 18px;
+      color: #1d2671;
+    }
+
+    body.dark .finder-info h3 {
+      color: #8be9ff;
+    }
+
+    .finder-info ul {
+      padding-left: 20px;
+    }
+
+    .finder-info li {
+      margin-bottom: 13px;
+      color: #475467;
+      line-height: 1.6;
+    }
+
+    body.dark .finder-info li {
+      color: #cbd5e1;
+    }
+
+    /* Result */
+    .result-section {
+      display: none;
+      background: #f5f7ff;
+    }
+
+    body.dark .result-section {
+      background: #080d18;
+    }
+
+    .result-box {
+      background: white;
+      padding: 35px;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(20, 30, 60, 0.1);
+      border: 1px solid #edf0ff;
+    }
+
+    body.dark .result-box {
+      background: #111827;
+      border-color: #243047;
+      box-shadow: none;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .result-header h2 {
+      font-size: 34px;
+      color: #101828;
+    }
+
+    body.dark .result-header h2 {
+      color: #f8fafc;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4f46e5;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    body.dark .tag {
+      background: #1e293b;
+      color: #8be9ff;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .print-btn,
+    .save-btn,
+    .clear-btn {
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .print-btn {
+      background: #101828;
+    }
+
+    .save-btn {
+      background: #16a34a;
+    }
+
+    .clear-btn {
+      background: #dc2626;
+    }
+
+    .print-btn:hover,
+    .save-btn:hover,
+    .clear-btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.9;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 25px;
+    }
+
+    .info-card {
+      background: #f8faff;
+      border: 1px solid #e8ecff;
+      padding: 24px;
+      border-radius: 22px;
+    }
+
+    body.dark .info-card {
+      background: #0b1220;
+      border-color: #243047;
+    }
+
+    .info-card h3 {
+      color: #1d2671;
+      margin-bottom: 14px;
+    }
+
+    body.dark .info-card h3 {
+      color: #8be9ff;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 10px;
+      color: #475467;
+      line-height: 1.6;
+    }
+
+    .info-card p {
+      color: #475467;
+      line-height: 1.65;
+    }
+
+    body.dark .info-card li,
+    body.dark .info-card p {
+      color: #cbd5e1;
+    }
+
+    .roadmap {
+      margin-top: 30px;
+    }
+
+    .roadmap h3 {
+      font-size: 26px;
+      color: #101828;
+      margin-bottom: 20px;
+    }
+
+    body.dark .roadmap h3 {
+      color: #f8fafc;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #e8ecff;
+      border-left: 6px solid #6c5ce7;
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(20, 30, 60, 0.06);
+    }
+
+    body.dark .step-card {
+      background: #0b1220;
+      border-color: #243047;
+      border-left-color: #00e5ff;
+      box-shadow: none;
+    }
+
+    .step-check {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: #16a34a;
+    }
+
+    .step-card h4 {
+      color: #101828;
+      margin-bottom: 8px;
+    }
+
+    body.dark .step-card h4 {
+      color: #f8fafc;
+    }
+
+    .step-card p {
+      color: #667085;
+      line-height: 1.5;
+    }
+
+    body.dark .step-card p {
+      color: #cbd5e1;
+    }
+
+    .step-card.completed {
+      opacity: 0.75;
+      border-left-color: #16a34a;
+    }
+
+    .step-card.completed h4 {
+      text-decoration: line-through;
+    }
+
+    .watch-btn {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .watch-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 22px rgba(255, 65, 108, 0.25);
+    }
+
+    .resources {
+      margin-top: 30px;
+    }
+
+    .resources h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .resource-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .resource-link {
+      background: #101828;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .resource-link:hover {
+      background: #6c5ce7;
+      transform: translateY(-3px);
+    }
+
+    .progress-box {
+      margin-top: 25px;
+      background: #f8faff;
+      border: 1px solid #e8ecff;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    body.dark .progress-box {
+      background: #0b1220;
+      border-color: #243047;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 13px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(135deg, #00e5ff, #38ef7d);
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    /* Quiz */
+    .quiz-section {
+      background: #ffffff;
+    }
+
+    body.dark .quiz-section {
+      background: #0b1220;
+    }
+
+    .quiz-box {
+      max-width: 850px;
+      margin: auto;
+      background: #f7f9ff;
+      padding: 32px;
+      border-radius: 26px;
+      border: 1px solid #e8ecff;
+    }
+
+    body.dark .quiz-box {
+      background: #111827;
+      border-color: #243047;
+    }
+
+    .quiz-box h3 {
+      font-size: 26px;
+      margin-bottom: 18px;
+      color: #1d2671;
+    }
+
+    body.dark .quiz-box h3 {
+      color: #8be9ff;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .quiz-options button {
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid #d7ddf5;
+      background: white;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.3s;
+      color: #101828;
+    }
+
+    body.dark .quiz-options button {
+      background: #0b1220;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .quiz-options button:hover {
+      background: #6c5ce7;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .quiz-result {
+      margin-top: 20px;
+      font-weight: 900;
+      color: #16a34a;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      background: #101828;
+      color: white;
+      text-align: center;
+      padding: 26px;
+    }
+
+    /* Print */
+    @media print {
+      .header,
+      .features,
+      .finder-section,
+      .career-showcase,
+      .quiz-section,
+      .footer,
+      .action-buttons,
+      .watch-btn,
+      .theme-btn,
+      .nav-links {
+        display: none !important;
+      }
+
+      .result-section {
+        display: block !important;
+        padding: 0;
+      }
+
+      .result-box {
+        box-shadow: none;
+        border: none;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 0;
+      }
+
+      .hero-content h1 {
+        font-size: 44px;
+      }
+
+      .feature-grid,
+      .career-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .finder-container,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+
+      .step-card {
+        grid-template-columns: auto 1fr;
+      }
+
+      .watch-btn {
+        grid-column: 1 / -1;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .feature-grid,
+      .career-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 31px;
+      }
+
+      .career-form,
+      .finder-info,
+      .result-box,
+      .quiz-box {
+        padding: 22px;
+      }
+
+      .result-header h2 {
+        font-size: 27px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+
+      .action-buttons {
+        width: 100%;
+      }
+
+      .print-btn,
+      .save-btn,
+      .clear-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">
+        <span>AI</span> Career Finder
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#finder">Finder</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><button class="theme-btn" id="themeToggle">Dark Mode</button></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="badge">Future Ready Career Guidance</p>
+
+        <h1>Find Your Best Career Path Using Smart JavaScript Logic</h1>
+
+        <p>
+          Select your interest, education level, and current skill level.
+          This website will suggest your career path, roadmap, required skills,
+          salary idea, free resources, and YouTube learning videos.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#finder" class="btn primary-btn">Find My Career</a>
+          <a href="#quiz" class="btn secondary-btn">Take Quick Quiz</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Trending Paths</h3>
+        <div class="mini-card">Web Developer <span>High Demand</span></div>
+        <div class="mini-card">Cybersecurity Analyst <span>Future</span></div>
+        <div class="mini-card">AI/ML Engineer <span>Top Skill</span></div>
+        <div class="mini-card">Data Analyst <span>Job Ready</span></div>
+      </div>
+    </section>
+  </header>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <p>Why This Website?</p>
+      <h2>Smart Career Guidance for Students</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>Personalized Result</h3>
+        <p>Career suggestions based on interest, education, and current skill level.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>Step-by-Step Roadmap</h3>
+        <p>Clear skill-wise roadmap from beginner level to job-ready level.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>YouTube Watch Buttons</h3>
+        <p>Every roadmap step has a working Watch button that opens related YouTube learning videos.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>Progress Tracking</h3>
+        <p>User can tick completed steps and track learning progress easily.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finder Form -->
+  <section class="finder-section" id="finder">
+    <div class="section-title">
+      <p>Career Finder</p>
+      <h2>Choose Your Details</h2>
+    </div>
+
+    <div class="finder-container">
+      <form id="careerForm" class="career-form">
+        <div class="form-group">
+          <label for="interest">Select Your Interest</label>
+          <select id="interest" required>
+            <option value="">-- Choose Interest --</option>
+            <option value="coding">Coding / Web Development</option>
+            <option value="design">Design / UI UX</option>
+            <option value="business">Business / Startup</option>
+            <option value="cybersecurity">Cybersecurity</option>
+            <option value="ai">Artificial Intelligence</option>
+            <option value="data">Data / Analytics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="education">Select Education Level</label>
+          <select id="education" required>
+            <option value="">-- Choose Education --</option>
+            <option value="12th">12th Science / Commerce / Arts</option>
+            <option value="diploma">Diploma</option>
+            <option value="btech">B.Tech / BE</option>
+            <option value="bca">BCA</option>
+            <option value="bsc">B.Sc</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Current Skill Level</label>
+          <select id="level" required>
+            <option value="">-- Choose Level --</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn primary-btn full-btn">
+          Generate Career Path
+        </button>
+      </form>
+
+      <div class="finder-info">
+        <h3>How it works?</h3>
+        <ul>
+          <li>Select your interest.</li>
+          <li>Select your education level.</li>
+          <li>Select your current skill level.</li>
+          <li>Get full career roadmap.</li>
+          <li>Click Watch button and learn from YouTube.</li>
+          <li>Tick completed steps and save your progress.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result Section -->
+  <section class="result-section" id="resultSection">
+    <div id="resultBox" class="result-box"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="quiz-section" id="quiz">
+    <div class="section-title">
+      <p>Quick Quiz</p>
+      <h2>Not Sure? Take This Mini Career Quiz</h2>
+    </div>
+
+    <div class="quiz-box">
+      <h3>What type of work do you enjoy most?</h3>
+
+      <div class="quiz-options">
+        <button onclick="showQuizResult('coding')">Building websites/apps</button>
+        <button onclick="showQuizResult('cybersecurity')">Finding security problems</button>
+        <button onclick="showQuizResult('ai')">Working with AI and automation</button>
+        <button onclick="showQuizResult('data')">Analyzing data and reports</button>
+        <button onclick="showQuizResult('design')">Designing apps/websites</button>
+        <button onclick="showQuizResult('business')">Starting business/marketing</button>
+      </div>
+
+      <div id="quizResult" class="quiz-result"></div>
+    </div>
+  </section>
+
+  <!-- Career Cards -->
+  <section class="career-showcase" id="careers">
+    <div class="section-title">
+      <p>Career Options</p>
+      <h2>Trending Career Paths</h2>
+    </div>
+
+    <div class="career-grid">
+      <div class="career-card">
+        <h3>Web Developer</h3>
+        <p>Build websites, web apps, dashboards, and online platforms using HTML, CSS, JavaScript, and React.</p>
+      </div>
+
+      <div class="career-card">
+        <h3>Cybersecurity Analyst</h3>
+        <p>Protect websites, systems, and networks from cyber attacks using ethical security skills.</p>
+      </div>
+
+      <div class="career-card">
+        <h3>AI/ML Engineer</h3>
+        <p>Create intelligent systems using Python, machine learning, data, and AI tools.</p>
+      </div>
+
+      <div class="career-card">
+        <h3>Data Analyst</h3>
+        <p>Analyze data, create dashboards, and help companies make better decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Made for Students | AI Career Path Finder Website</p>
+  </footer>
+
+  <script>
+    const careerData = {
+      coding: {
+        title: "Web Developer",
+        subtitle: "Best for students who like coding, websites, apps, and problem solving.",
+        salary: "₹2.5 LPA to ₹12 LPA+ in India depending on skills, projects, and experience.",
+        skills: [
+          "HTML, CSS, JavaScript",
+          "Responsive Web Design",
+          "React.js",
+          "Git and GitHub",
+          "API Integration",
+          "Basic Backend Knowledge"
+        ],
+        tools: [
+          "VS Code",
+          "GitHub",
+          "Chrome DevTools",
+          "Netlify / Vercel",
+          "Figma Basics"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn HTML Basics",
+            desc: "Understand headings, paragraphs, links, images, forms, and page structure.",
+            video: "https://www.youtube.com/results?search_query=HTML+full+course+for+beginners"
+          },
+          {
+            step: "Step 2: Learn CSS and Responsive Design",
+            desc: "Learn colors, layout, flexbox, grid, media queries, and mobile-friendly design.",
+            video: "https://www.youtube.com/results?search_query=CSS+responsive+web+design+full+course"
+          },
+          {
+            step: "Step 3: Learn JavaScript",
+            desc: "Learn variables, functions, arrays, objects, DOM, events, and logic building.",
+            video: "https://www.youtube.com/results?search_query=JavaScript+full+course+for+beginners"
+          },
+          {
+            step: "Step 4: Build JavaScript Projects",
+            desc: "Create portfolio, calculator, weather app, to-do app, and career finder website.",
+            video: "https://www.youtube.com/results?search_query=JavaScript+projects+for+beginners"
+          },
+          {
+            step: "Step 5: Learn React.js",
+            desc: "Learn components, props, state, hooks, routing, and API integration.",
+            video: "https://www.youtube.com/results?search_query=React+JS+full+course+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "MDN Web Docs", link: "https://developer.mozilla.org/en-US/" },
+          { name: "freeCodeCamp", link: "https://www.freecodecamp.org/" },
+          { name: "W3Schools", link: "https://www.w3schools.com/" }
+        ]
+      },
+
+      design: {
+        title: "UI/UX Designer",
+        subtitle: "Best for students who like creativity, app design, website design, and user experience.",
+        salary: "₹2 LPA to ₹10 LPA+ in India depending on portfolio and design skills.",
+        skills: [
+          "UI Design Principles",
+          "UX Research",
+          "Wireframing",
+          "Prototyping",
+          "Color Theory",
+          "Figma"
+        ],
+        tools: [
+          "Figma",
+          "Canva",
+          "Adobe XD",
+          "Dribbble",
+          "Behance"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn UI/UX Basics",
+            desc: "Understand UI, UX, wireframes, prototypes, user flow, and design thinking.",
+            video: "https://www.youtube.com/results?search_query=UI+UX+design+full+course+for+beginners"
+          },
+          {
+            step: "Step 2: Learn Figma",
+            desc: "Create frames, components, buttons, mobile screens, and website layouts.",
+            video: "https://www.youtube.com/results?search_query=Figma+full+course+for+beginners"
+          },
+          {
+            step: "Step 3: Learn Design Principles",
+            desc: "Learn spacing, typography, color, contrast, alignment, and visual hierarchy.",
+            video: "https://www.youtube.com/results?search_query=UI+design+principles+for+beginners"
+          },
+          {
+            step: "Step 4: Create Case Studies",
+            desc: "Redesign apps and websites, then explain your design process.",
+            video: "https://www.youtube.com/results?search_query=UI+UX+case+study+portfolio+beginner"
+          },
+          {
+            step: "Step 5: Build Portfolio",
+            desc: "Upload your designs on Behance, Dribbble, and personal portfolio website.",
+            video: "https://www.youtube.com/results?search_query=UI+UX+portfolio+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "Figma", link: "https://www.figma.com/" },
+          { name: "Behance", link: "https://www.behance.net/" },
+          { name: "Dribbble", link: "https://dribbble.com/" }
+        ]
+      },
+
+      business: {
+        title: "Digital Entrepreneur / Business Analyst",
+        subtitle: "Best for students who like startups, business ideas, marketing, and management.",
+        salary: "₹3 LPA to ₹15 LPA+ for jobs. Startup income depends on execution and market.",
+        skills: [
+          "Business Model Understanding",
+          "Marketing Basics",
+          "Communication",
+          "Sales",
+          "Market Research",
+          "Finance Basics"
+        ],
+        tools: [
+          "Google Sheets",
+          "Canva",
+          "Notion",
+          "Google Trends",
+          "LinkedIn"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn Business Basics",
+            desc: "Understand product, customer, revenue, cost, profit, and business model.",
+            video: "https://www.youtube.com/results?search_query=business+basics+for+beginners"
+          },
+          {
+            step: "Step 2: Learn Digital Marketing",
+            desc: "Learn SEO, social media, content marketing, ads, and email marketing.",
+            video: "https://www.youtube.com/results?search_query=digital+marketing+full+course+for+beginners"
+          },
+          {
+            step: "Step 3: Learn Market Research",
+            desc: "Find customer problems, competitor analysis, and business opportunities.",
+            video: "https://www.youtube.com/results?search_query=market+research+for+startup+beginners"
+          },
+          {
+            step: "Step 4: Create Small Business Project",
+            desc: "Start with a small online idea like service website, local brand, or digital product.",
+            video: "https://www.youtube.com/results?search_query=small+business+ideas+for+students"
+          },
+          {
+            step: "Step 5: Learn Pitching and Sales",
+            desc: "Learn how to explain your idea, talk to customers, and sell your product.",
+            video: "https://www.youtube.com/results?search_query=sales+and+pitching+skills+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "Google Trends", link: "https://trends.google.com/" },
+          { name: "HubSpot Academy", link: "https://academy.hubspot.com/" },
+          { name: "Canva", link: "https://www.canva.com/" }
+        ]
+      },
+
+      cybersecurity: {
+        title: "Cybersecurity Analyst",
+        subtitle: "Best for students who like ethical hacking, security, networking, and system protection.",
+        salary: "₹3 LPA to ₹15 LPA+ in India depending on practical skills and certifications.",
+        skills: [
+          "Networking Basics",
+          "Linux Basics",
+          "Web Security",
+          "OWASP Top 10",
+          "Python Basics",
+          "Security Tools"
+        ],
+        tools: [
+          "Linux",
+          "Wireshark",
+          "Nmap",
+          "Burp Suite",
+          "TryHackMe",
+          "Hack The Box"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn Networking Basics",
+            desc: "Understand IP address, DNS, HTTP, ports, TCP/IP, and network protocols.",
+            video: "https://www.youtube.com/results?search_query=computer+networking+full+course+for+beginners"
+          },
+          {
+            step: "Step 2: Learn Linux Basics",
+            desc: "Learn terminal commands, files, permissions, users, and basic shell usage.",
+            video: "https://www.youtube.com/results?search_query=linux+command+line+full+course+for+beginners"
+          },
+          {
+            step: "Step 3: Learn Web Security Basics",
+            desc: "Understand authentication, cookies, sessions, SQL injection, XSS, and security testing basics.",
+            video: "https://www.youtube.com/results?search_query=web+security+OWASP+top+10+for+beginners"
+          },
+          {
+            step: "Step 4: Practice on Legal Labs",
+            desc: "Practice only on legal platforms like TryHackMe, PortSwigger Academy, and Hack The Box.",
+            video: "https://www.youtube.com/results?search_query=TryHackMe+beginner+path+cyber+security"
+          },
+          {
+            step: "Step 5: Build Cybersecurity Portfolio",
+            desc: "Write reports, create GitHub notes, complete labs, and apply for internships.",
+            video: "https://www.youtube.com/results?search_query=cybersecurity+portfolio+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "TryHackMe", link: "https://tryhackme.com/" },
+          { name: "PortSwigger Academy", link: "https://portswigger.net/web-security" },
+          { name: "OWASP", link: "https://owasp.org/" }
+        ]
+      },
+
+      ai: {
+        title: "AI / Machine Learning Engineer",
+        subtitle: "Best for students who like Python, automation, AI tools, and intelligent systems.",
+        salary: "₹4 LPA to ₹20 LPA+ in India depending on Python, ML, projects, and math understanding.",
+        skills: [
+          "Python",
+          "Math Basics",
+          "Machine Learning",
+          "Data Handling",
+          "Model Training",
+          "AI Tools"
+        ],
+        tools: [
+          "Python",
+          "Jupyter Notebook",
+          "Google Colab",
+          "Pandas",
+          "Scikit-learn",
+          "TensorFlow Basics"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn Python",
+            desc: "Learn variables, loops, functions, lists, dictionaries, files, and basic projects.",
+            video: "https://www.youtube.com/results?search_query=Python+full+course+for+beginners"
+          },
+          {
+            step: "Step 2: Learn Math for AI",
+            desc: "Learn basic linear algebra, probability, statistics, and graphs.",
+            video: "https://www.youtube.com/results?search_query=math+for+machine+learning+beginners"
+          },
+          {
+            step: "Step 3: Learn Data Handling",
+            desc: "Learn NumPy, Pandas, data cleaning, CSV files, and basic visualization.",
+            video: "https://www.youtube.com/results?search_query=pandas+numpy+data+analysis+python+course"
+          },
+          {
+            step: "Step 4: Learn Machine Learning",
+            desc: "Understand supervised learning, regression, classification, and model evaluation.",
+            video: "https://www.youtube.com/results?search_query=machine+learning+full+course+for+beginners"
+          },
+          {
+            step: "Step 5: Build AI Projects",
+            desc: "Create chatbot, recommendation system, image classifier, and prediction models.",
+            video: "https://www.youtube.com/results?search_query=AI+machine+learning+projects+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "Google Colab", link: "https://colab.research.google.com/" },
+          { name: "Kaggle", link: "https://www.kaggle.com/" },
+          { name: "Scikit-learn", link: "https://scikit-learn.org/" }
+        ]
+      },
+
+      data: {
+        title: "Data Analyst",
+        subtitle: "Best for students who like numbers, reports, dashboards, and business decision making.",
+        salary: "₹3 LPA to ₹12 LPA+ in India depending on Excel, SQL, Python, and dashboard skills.",
+        skills: [
+          "Excel",
+          "SQL",
+          "Python Basics",
+          "Data Cleaning",
+          "Power BI / Tableau",
+          "Dashboard Making"
+        ],
+        tools: [
+          "Excel",
+          "Google Sheets",
+          "SQL",
+          "Power BI",
+          "Tableau",
+          "Python"
+        ],
+        roadmap: [
+          {
+            step: "Step 1: Learn Excel",
+            desc: "Learn formulas, charts, pivot tables, data cleaning, and dashboards.",
+            video: "https://www.youtube.com/results?search_query=Excel+full+course+for+data+analysis"
+          },
+          {
+            step: "Step 2: Learn SQL",
+            desc: "Learn SELECT, WHERE, JOIN, GROUP BY, ORDER BY, and database queries.",
+            video: "https://www.youtube.com/results?search_query=SQL+full+course+for+beginners"
+          },
+          {
+            step: "Step 3: Learn Power BI",
+            desc: "Create dashboards, charts, reports, and business insights.",
+            video: "https://www.youtube.com/results?search_query=Power+BI+full+course+for+beginners"
+          },
+          {
+            step: "Step 4: Learn Python for Data",
+            desc: "Learn Pandas, NumPy, data cleaning, and visualization basics.",
+            video: "https://www.youtube.com/results?search_query=Python+for+data+analysis+full+course"
+          },
+          {
+            step: "Step 5: Build Data Projects",
+            desc: "Create sales dashboard, student result analysis, IPL analysis, and business reports.",
+            video: "https://www.youtube.com/results?search_query=data+analyst+portfolio+projects+for+beginners"
+          }
+        ],
+        resources: [
+          { name: "Kaggle", link: "https://www.kaggle.com/" },
+          { name: "Microsoft Learn", link: "https://learn.microsoft.com/" },
+          { name: "Mode SQL Tutorial", link: "https://mode.com/sql-tutorial/" }
+        ]
+      }
+    };
+
+    const educationAdvice = {
+      "12th": "After 12th, start with beginner-friendly courses, build small projects, and choose BCA, B.Sc IT, B.Tech, or skill-based certification according to your interest.",
+      "diploma": "As a diploma student, focus on practical projects, internships, GitHub portfolio, and job-ready skills.",
+      "btech": "As a B.Tech student, build strong projects, do internships, improve aptitude/DSA basics, and create a professional LinkedIn/GitHub profile.",
+      "bca": "As a BCA student, focus on programming, web development, database, projects, and internships.",
+      "bsc": "As a B.Sc student, choose one technical skill like data analytics, AI, web development, or cybersecurity and build a strong portfolio."
+    };
+
+    const levelAdvice = {
+      beginner: "Start from basics. Do not rush. Complete one topic, practice it, then move to the next step.",
+      intermediate: "You already know basics, so focus on projects, real-world practice, and portfolio building.",
+      advanced: "Focus on internships, advanced projects, interview preparation, freelancing, and job applications."
+    };
+
+    const careerForm = document.getElementById("careerForm");
+    const resultSection = document.getElementById("resultSection");
+    const resultBox = document.getElementById("resultBox");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let currentCareerKey = "";
+
+    // Theme
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        themeToggle.textContent = "Light Mode";
+        localStorage.setItem("theme", "dark");
+      } else {
+        themeToggle.textContent = "Dark Mode";
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    window.addEventListener("load", function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "Light Mode";
+      }
+
+      const savedRoadmap = localStorage.getItem("savedCareerRoadmap");
+
+      if (savedRoadmap) {
+        resultBox.innerHTML = savedRoadmap;
+        resultSection.style.display = "block";
+        attachProgressEvents();
+        updateProgress();
+      }
+    });
+
+    // Form Submit
+    careerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const interest = document.getElementById("interest").value;
+      const education = document.getElementById("education").value;
+      const level = document.getElementById("level").value;
+
+      if (!interest || !education || !level) {
+        alert("Please select all options.");
+        return;
+      }
+
+      currentCareerKey = interest;
+
+      const data = careerData[interest];
+
+      const skillsHTML = data.skills.map(skill => `<li>${skill}</li>`).join("");
+      const toolsHTML = data.tools.map(tool => `<li>${tool}</li>`).join("");
+
+      const roadmapHTML = data.roadmap.map((item, index) => {
+        return `
+          <div class="step-card" data-step="${index}">
+            <input type="checkbox" class="step-check" />
+            <div>
+              <h4>${item.step}</h4>
+              <p>${item.desc}</p>
+            </div>
+            <a href="${item.video}" target="_blank" class="watch-btn">
+              Watch
+            </a>
+          </div>
+        `;
+      }).join("");
+
+      const resourcesHTML = data.resources.map(resource => {
+        return `
+          <a href="${resource.link}" target="_blank" class="resource-link">
+            ${resource.name}
+          </a>
+        `;
+      }).join("");
+
+      resultBox.innerHTML = `
+        <div class="result-header">
+          <div>
+            <h2>${data.title}</h2>
+            <p class="tag">${data.subtitle}</p>
+          </div>
+
+          <div class="action-buttons">
+            <button class="save-btn" onclick="saveRoadmap()">Save</button>
+            <button class="print-btn" onclick="window.print()">Print / PDF</button>
+            <button class="clear-btn" onclick="clearSavedRoadmap()">Clear</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="info-card">
+            <h3>Required Skills</h3>
+            <ul>${skillsHTML}</ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Useful Tools</h3>
+            <ul>${toolsHTML}</ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Salary Idea</h3>
+            <p>${data.salary}</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Your Education Advice</h3>
+            <p>${educationAdvice[education]}</p>
+            <br>
+            <p><strong>Skill Level Advice:</strong> ${levelAdvice[level]}</p>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Learning Progress</span>
+            <span id="progressText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <h3>Skill-wise Roadmap with YouTube Watch Buttons</h3>
+          ${roadmapHTML}
+        </div>
+
+        <div class="resources">
+          <h3>Free Learning Resources</h3>
+          <div class="resource-buttons">
+            ${resourcesHTML}
+          </div>
+        </div>
+      `;
+
+      resultSection.style.display = "block";
+      resultSection.scrollIntoView({ behavior: "smooth" });
+
+      attachProgressEvents();
+      updateProgress();
+    });
+
+    function attachProgressEvents() {
+      const checks = document.querySelectorAll(".step-check");
+
+      checks.forEach(check => {
+        check.addEventListener("change", function () {
+          const card = this.closest(".step-card");
+
+          if (this.checked) {
+            card.classList.add("completed");
+          } else {
+            card.classList.remove("completed");
+          }
+
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll(".step-check");
+      const progressText = document.getElementById("progressText");
+      const progressFill = document.getElementById("progressFill");
+
+      if (!checks.length || !progressText || !progressFill) return;
+
+      const completed = Array.from(checks).filter(check => check.checked).length;
+      const total = checks.length;
+      const percent = Math.round((completed / total) * 100);
+
+      progressText.textContent = percent + "%";
+      progressFill.style.width = percent + "%";
+    }
+
+    function saveRoadmap() {
+      localStorage.setItem("savedCareerRoadmap", resultBox.innerHTML);
+      alert("Roadmap saved successfully!");
+    }
+
+    function clearSavedRoadmap() {
+      localStorage.removeItem("savedCareerRoadmap");
+      alert("Saved roadmap cleared!");
+    }
+
+    function showQuizResult(type) {
+      const data = careerData[type];
+      const quizResult = document.getElementById("quizResult");
+
+      quizResult.innerHTML = `
+        Recommended Career: ${data.title}<br>
+        Reason: ${data.subtitle}<br><br>
+        Now go to Career Finder section and select this interest to get full roadmap.
+      `;
+    }
+  </script>
+</body>
+</html>
